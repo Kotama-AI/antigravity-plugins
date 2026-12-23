@@ -1,0 +1,21 @@
+name: Validate plugin
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install Antigravity CLI
+        run: curl -fsSL https://antigravity.google/cli/install.sh | bash
+
+      - name: Validate plugin
+        run: |
+          export PATH="$HOME/.local/bin:$PATH"
+          agy plugin validate --strict .

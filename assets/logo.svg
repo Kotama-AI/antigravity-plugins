@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Kotama">
+  <!-- Official Kotama mark from https://kotama.ai, with ~10% transparent padding. -->
+  <g transform="translate(51.2 51.2) scale(10.24)">
+    <rect width="40" height="40" rx="10" fill="#c8f3d9"/>
+    <svg viewBox="8 9 48 46" x="5" y="5" width="30" height="30">
+      <defs>
+        <mask id="kotama-mark" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+          <rect stroke="none" width="64" height="64" fill="#fff"/>
+          <circle stroke="none" cx="18" cy="32" r="2.6" fill="#000"/>
+        </mask>
+      </defs>
+      <g mask="url(#kotama-mark)">
+        <g fill="none" stroke="#0d332b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 32L34.5 15.5H43A5 5 0 0 1 48 20.5"/>
+          <path d="M18 32L34.5 48.5H43A5 5 0 0 0 48 43.5"/>
+        </g>
+        <circle stroke="none" cx="18" cy="32" r="7.5" fill="#0d332b"/>
+      </g>
+      <circle stroke="none" cx="48" cy="32" r="5.6" fill="#2f9a62"/>
+    </svg>
+  </g>
+</svg>

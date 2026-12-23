@@ -1,0 +1,29 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "kotama",
+  "displayName": "Kotama",
+  "version": "1.0.0",
+  "description": "Build, run, and inspect Kotama agents from Antigravity. List projects, edit agents, start runs, and read results over the hosted Kotama MCP server.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "List my Kotama projects and the agents in the first project",
+    "Create a Kotama agent that answers questions about our product docs",
+    "Start a run of my Kotama agent and summarize the result"
+  ],
+  "author": {
+    "name": "Kotama",
+    "url": "https://kotama.ai"
+  },
+  "homepage": "https://kotama.ai/docs/assistant",
+  "repository": "https://github.com/Kotama-AI/antigravity-plugins",
+  "license": "Proprietary",
+  "keywords": [
+    "kotama",
+    "agents",
+    "mcp",
+    "runs",
+    "projects",
+    "skills",
+    "tools"
+  ]
+}
