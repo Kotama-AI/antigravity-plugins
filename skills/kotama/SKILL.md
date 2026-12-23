@@ -14,20 +14,21 @@ Kotama builds, deploys, and runs AI agents. This plugin connects Antigravity to 
 ## Connection
 
 - Endpoint: `https://mcp.kotama.ai/mcp`
-- Transport: Streamable HTTP
+- Transport: a local bridge started by this plugin. It needs Node.js 20.18.1 or later.
+- Tool names use an underscore here (`Projects_listProjects`). Kotama docs may show a dot (`Projects.listProjects`). They are the same tool.
 - Auth: browser OAuth. There is no API key to paste for interactive use.
 - Account and organization: https://platform.kotama.ai
 
-If the MCP server shows Sign in required, tell the user to authenticate in Antigravity, sign in at https://platform.kotama.ai, pick one organization, and approve the consent screen. To switch organization, disconnect and connect again.
+A browser window opens for sign-in the first time the server starts. The user signs in, picks one organization, and approves the consent screen. To switch organization, the user deletes `~/.gemini/antigravity/plugin_data/kotama/auth` and restarts the server.
 
 ## First calls
 
-1. `Meta.searchTools` with ordinary words such as `getOrganization listProjects`.
-2. `Organizations.getOrganization` (no arguments).
-3. `Projects.listProjects` (no arguments).
-4. Ask which project to use, or create one with `Projects.createProject` if the list is empty.
+1. `Meta_searchTools` with ordinary words such as `getOrganization listProjects`.
+2. `Organizations_getOrganization` (no arguments).
+3. `Projects_listProjects` (no arguments).
+4. Ask which project to use, or create one with `Projects_createProject` if the list is empty.
 5. Pass that `project_id` on every later project-scoped call.
-6. Confirm the connection by listing the project's agents with `Agents.listAgents`.
+6. Confirm the connection by listing the project's agents with `Agents_listAgents`.
 
 If the user has no organization, tell them to create one at https://platform.kotama.ai and reconnect.
 
@@ -35,13 +36,13 @@ If the user has no organization, tell them to create one at https://platform.kot
 
 Read `references/workflows.md` when you need the step order for authoring, running, or inspecting an agent.
 
-- List agents in the authoring workspace: `Agents.listAgents`.
-- Check a config before loading: `Agents.validateAgent`.
-- Make agents runnable: `Agents.loadAgents`.
-- Start a run: `Agents.startRun` (returns a run id immediately).
-- Follow a run: `Runs.getRunStatus`. Prefer it over `Runs.getRun` while the run is live.
-- Stop a live run: `Runs.cancelRun`. The current model or tool call finishes, then the run ends as `cancelled`.
-- Continue a cancelled or approval-gated run: `Agents.resumeBatch`.
+- List agents in the authoring workspace: `Agents_listAgents`.
+- Check a config before loading: `Agents_validateAgent`.
+- Make agents runnable: `Agents_loadAgents`.
+- Start a run: `Agents_startRun` (returns a run id immediately).
+- Follow a run: `Runs_getRunStatus`. Prefer it over `Runs_getRun` while the run is live.
+- Stop a live run: `Runs_cancelRun`. The current model or tool call finishes, then the run ends as `cancelled`.
+- Continue a cancelled or approval-gated run: `Agents_resumeBatch`.
 
 ## Guardrails
 

@@ -9,11 +9,11 @@
   Build, run, and inspect Kotama agents from Antigravity.
 </p>
 
-This repository is the public plugin package. It contains the Antigravity manifest, MCP configuration, skill, rules, and branding only. It does not include Kotama server source, credentials, API keys, or infrastructure configuration.
+This repository is the public plugin package. It contains the Antigravity manifest, MCP configuration, a small local bridge, skill, rules, and branding only. It does not include Kotama server source, credentials, API keys, or infrastructure configuration.
 
 ## What you get
 
-- Hosted MCP server: `https://mcp.kotama.ai/mcp` over Streamable HTTP
+- Hosted MCP server: `https://mcp.kotama.ai/mcp`, reached through a local bridge (`scripts/bridge.mjs`)
 - Browser OAuth sign-in against your Kotama account
 - A Kotama skill (`/kotama`) and always-on usage rules
 - Starter prompts for listing projects, creating an agent, and running it
@@ -21,6 +21,7 @@ This repository is the public plugin package. It contains the Antigravity manife
 ## Requirements
 
 - [Antigravity](https://antigravity.google) App, CLI, or IDE
+- [Node.js](https://nodejs.org) 20.18.1 or later, with `node` and `npx` on your `PATH`
 - A Kotama account and organization at [platform.kotama.ai](https://platform.kotama.ai)
 - Network access to `https://mcp.kotama.ai`
 
@@ -62,11 +63,11 @@ agy plugin install kotama@antigravity-plugins-partners
 Interactive clients sign in with OAuth. There is no API key to paste.
 
 1. Install and enable the plugin.
-2. When Antigravity reports that Kotama needs sign-in, start authentication from **Plugins > Installed** or from `/mcp` in the CLI.
+2. A browser window opens the first time the Kotama server starts.
 3. Sign in at [platform.kotama.ai](https://platform.kotama.ai) with email or Google.
 4. On the consent screen, pick one organization and click **Allow**. The connection can reach that organization only.
 
-Do not paste a password, access token, or API key into chat. To use a different organization, disconnect the plugin and connect again.
+Do not paste a password, access token, or API key into chat. Sign-in tokens are stored on your machine in the plugin data folder, `~/.gemini/antigravity/plugin_data/kotama/auth`. To use a different organization, delete that folder and restart the Kotama server.
 
 If you have no organization, create one at [platform.kotama.ai](https://platform.kotama.ai) and reconnect.
 
@@ -80,11 +81,11 @@ After sign-in, ask Antigravity to work in Kotama, or run `/kotama`.
 
 The agent should:
 
-1. Call `Meta.searchTools` to find exact tool names.
-2. Call `Organizations.getOrganization` and `Projects.listProjects`.
+1. Call `Meta_searchTools` to find exact tool names.
+2. Call `Organizations_getOrganization` and `Projects_listProjects`.
 3. Pass `project_id` on later project-scoped calls.
-4. Load agents with `Agents.loadAgents` before `Agents.startRun`.
-5. Follow a run with `Runs.getRunStatus`.
+4. Load agents with `Agents_loadAgents` before `Agents_startRun`.
+5. Follow a run with `Runs_getRunStatus`.
 
 Creating an organization and managing members stays in the studio.
 
@@ -101,9 +102,10 @@ Creating an organization and managing members stays in the studio.
 | Symptom | What to do |
 | --- | --- |
 | Plugin installed but Kotama tools are missing | Run `agy plugin list` and confirm `kotama` is enabled. Then open `/mcp` and restart the Kotama server. |
-| Sign in required | Authenticate from **Plugins > Installed** or `/mcp`. Complete the browser consent screen. |
+| Kotama server fails to start | Run `node -v` and `npx -v` in a terminal. Install Node.js 20.18.1 or later if either fails, then restart Antigravity. |
+| Sign-in timed out | Restart the Kotama server from `/mcp` and complete the browser consent screen within 4 minutes. |
 | No organization | Create one at [platform.kotama.ai](https://platform.kotama.ai), then reconnect. |
-| Wrong organization | Disconnect the plugin and connect again, then pick the other organization. |
+| Wrong organization | Delete `~/.gemini/antigravity/plugin_data/kotama/auth`, restart the Kotama server, then pick the other organization. |
 | Validation fails locally | Run `agy plugin validate --strict .` from the repository root. |
 
 ## Validate

@@ -12,6 +12,13 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Test bridge
+        run: node --test test/bridge.test.mjs
+
       - name: Install Antigravity CLI
         run: curl -fsSL https://antigravity.google/cli/install.sh | bash
 

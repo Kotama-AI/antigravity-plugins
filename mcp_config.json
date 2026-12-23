@@ -1,7 +1,8 @@
 {
   "mcpServers": {
     "kotama": {
-      "serverUrl": "https://mcp.kotama.ai/mcp"
+      "command": "node",
+      "args": ["${PLUGIN_ROOT}/scripts/bridge.mjs"]
     }
   }
 }
