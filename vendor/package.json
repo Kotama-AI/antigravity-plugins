@@ -1,0 +1,13 @@
+{
+  "name": "kotama-antigravity-vendor",
+  "private": true,
+  "type": "module",
+  "description": "Rebuilds mcp-remote.mjs. Not needed to use the plugin.",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "mcp-remote": "0.19.1"
+  }
+}

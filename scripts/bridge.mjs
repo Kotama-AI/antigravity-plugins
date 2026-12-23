@@ -1,13 +1,16 @@
 #!/usr/bin/env node
 // Antigravity drops MCP tools whose names do not match ^[a-zA-Z0-9_-]{1,64}$.
 // Kotama tools are named Category.operation. This bridge sits between
-// Antigravity (stdio) and the hosted Kotama MCP server (through mcp-remote,
-// which also handles browser OAuth), and presents Category_operation instead.
-import { spawn, spawnSync } from "node:child_process";
+// Antigravity (stdio) and the hosted Kotama MCP server (through the bundled
+// mcp-remote, which also handles browser OAuth), and presents Category_operation instead.
+import { spawn } from "node:child_process";
 import { createInterface } from "node:readline";
+import { fileURLToPath } from "node:url";
 
 const URL_ = process.env.KOTAMA_MCP_URL || "https://mcp.kotama.ai/mcp";
-const MCP_REMOTE = "mcp-remote@0.19.1";
+const MCP_REMOTE = fileURLToPath(new URL("../vendor/mcp-remote.mjs", import.meta.url));
+// Where the browser goes once sign-in is complete.
+const SIGNED_IN_URL = "https://platform.kotama.ai/";
 // Kotama requires this header on every request, including the first one.
 const PROTOCOL = "2025-11-25";
 
@@ -92,18 +95,13 @@ function pipe(input, output, transform) {
   });
 }
 
-const command = [
-  "npx", "-y", MCP_REMOTE, `"${URL_}"`,
+const child = spawn(process.execPath, [
+  MCP_REMOTE, URL_,
   "--transport", "http-only",
   "--header", `MCP-Protocol-Version:${PROTOCOL}`,
   "--auth-timeout", "280",
-].join(" ");
-
-const win = process.platform === "win32";
-// npx is a .cmd file on Windows, so it needs a shell.
-const child = spawn(command, {
-  shell: true,
-  detached: !win,
+  "--auth-success-url", SIGNED_IN_URL,
+], {
   windowsHide: true,
   stdio: ["pipe", "pipe", "inherit"],
   env: {
@@ -116,8 +114,7 @@ let stopping = false;
 function stop(code) {
   if (stopping) return;
   stopping = true;
-  if (win) spawnSync("taskkill", ["/pid", String(child.pid), "/T", "/F"], { windowsHide: true });
-  else try { process.kill(-child.pid, "SIGTERM"); } catch {}
+  child.kill();
   process.exit(code);
 }
 

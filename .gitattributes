@@ -1,0 +1,2 @@
+vendor/mcp-remote.mjs linguist-vendored -diff
+vendor/** text eol=lf

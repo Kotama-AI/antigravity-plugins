@@ -6,18 +6,28 @@ on:
   pull_request:
 
 jobs:
-  validate:
-    runs-on: ubuntu-latest
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 20.18.1
 
-      - name: Test bridge
-        run: node --test test/bridge.test.mjs
+      - name: Test bridge and sign-in
+        run: node --test test/bridge.test.mjs test/signin.test.mjs
+
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
 
       - name: Install Antigravity CLI
         run: curl -fsSL https://antigravity.google/cli/install.sh | bash

@@ -9,7 +9,7 @@
   Build, run, and inspect Kotama agents from Antigravity.
 </p>
 
-This repository is the public plugin package. It contains the Antigravity manifest, MCP configuration, a small local bridge, skill, rules, and branding only. It does not include Kotama server source, credentials, API keys, or infrastructure configuration.
+This repository is the public plugin package. It contains the Antigravity manifest, MCP configuration, a small local bridge, a bundled copy of [mcp-remote](https://github.com/punkpeye/mcp-remote) (see [licenses](vendor/THIRD_PARTY_LICENSES.txt)), skill, rules, and branding only. It does not include Kotama server source, credentials, API keys, or infrastructure configuration.
 
 ## What you get
 
@@ -21,7 +21,7 @@ This repository is the public plugin package. It contains the Antigravity manife
 ## Requirements
 
 - [Antigravity](https://antigravity.google) App, CLI, or IDE
-- [Node.js](https://nodejs.org) 20.18.1 or later, with `node` and `npx` on your `PATH`
+- [Node.js](https://nodejs.org) 20.18.1 or later, with `node` on your `PATH`
 - A Kotama account and organization at [platform.kotama.ai](https://platform.kotama.ai)
 - Network access to `https://mcp.kotama.ai`
 
@@ -66,6 +66,7 @@ Interactive clients sign in with OAuth. There is no API key to paste.
 2. A browser window opens the first time the Kotama server starts.
 3. Sign in at [platform.kotama.ai](https://platform.kotama.ai) with email or Google.
 4. On the consent screen, pick one organization and click **Allow**. The connection can reach that organization only.
+5. Your browser passes through a `localhost` address and ends on platform.kotama.ai. This is expected: it hands the sign-in to the plugin on your computer.
 
 Do not paste a password, access token, or API key into chat. Sign-in tokens are stored on your machine in the plugin data folder, `~/.gemini/antigravity/plugin_data/kotama/auth`. To use a different organization, delete that folder and restart the Kotama server.
 
@@ -102,7 +103,7 @@ Creating an organization and managing members stays in the studio.
 | Symptom | What to do |
 | --- | --- |
 | Plugin installed but Kotama tools are missing | Run `agy plugin list` and confirm `kotama` is enabled. Then open `/mcp` and restart the Kotama server. |
-| Kotama server fails to start | Run `node -v` and `npx -v` in a terminal. Install Node.js 20.18.1 or later if either fails, then restart Antigravity. |
+| Kotama server fails to start | Run `node -v` in a terminal. If it fails or shows a version below 20.18.1, install Node.js, then restart Antigravity. |
 | Sign-in timed out | Restart the Kotama server from `/mcp` and complete the browser consent screen within 4 minutes. |
 | No organization | Create one at [platform.kotama.ai](https://platform.kotama.ai), then reconnect. |
 | Wrong organization | Delete `~/.gemini/antigravity/plugin_data/kotama/auth`, restart the Kotama server, then pick the other organization. |

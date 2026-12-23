@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2
+
+- Sign-in now ends on platform.kotama.ai instead of a localhost page.
+- `mcp-remote` ships inside the plugin, so nothing is downloaded from npm when it starts. `npx` is no longer needed.
+
 ## 1.0.1
 
 - Fix Kotama tools never reaching the agent. Antigravity rejects tool names that contain a dot, so a local bridge now presents `Projects.listProjects` as `Projects_listProjects`.

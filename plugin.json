@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "kotama",
   "displayName": "Kotama",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Build, run, and inspect Kotama agents from Antigravity. List projects, edit agents, start runs, and read results over the hosted Kotama MCP server.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
